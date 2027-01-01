@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GF BUSINESS</title>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif
+        }
+        
+        body {
+            background: #f1f4fa;
+            color: #17243b
+        }
+        
+        header {
+            background: #092b68;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            border-bottom: 4px solid #d6a441
+        }
+        
+        header h1 {
+            letter-spacing: 2px
+        }
+        
+        header p {
+            color: #e4c477;
+            margin-top: 6px
+        }
+        
+        nav {
+            background: #071e49;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px
+        }
+        
+        button {
+            background: #0b367f;
+            color: white;
+            border: 1px solid #d6a441;
+            padding: 12px 8px;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer
+        }
+        
+        button:active {
+            background: #d6a441;
+            color: #071e49
+        }
+        
+        main {
+            padding: 15px;
+            max-width: 900px;
+            margin: auto
+        }
+        
+        .pagina {
+            display: none
+        }
+        
+        .pagina.ativa {
+            display: block
+        }
+        
+        h2 {
+            color: #092b68;
+            margin-bottom: 18px
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px
+        }
+        
+        .card,
+        .item {
+            background: white;
+            padding: 16px;
+            border-radius: 9px;
+            border-left: 4px solid #d6a441;
+            box-shadow: 0 2px 8px #0001;
+            margin-bottom: 12px
+        }
+        
+        .card h3 {
+            color: #0b367f;
+            font-size: 23px;
+            margin-top: 10px
+        }
+        
+        form {
+            background: white;
+            padding: 15px;
+            border-radius: 9px;
+            margin-bottom: 20px
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 12px;
+            border: 1px solid #ccd4e0;
+            border-radius: 6px;
+            font-size: 15px;
+            background: white
+        }
+        
+        form button {
+            width: 100%;
+            background: #092b68
+        }
+        
+        .item h3 {
+            color: #092b68;
+            margin-bottom: 8px
+        }
+        
+        .item p {
+            margin: 6px 0;
+            overflow-wrap: anywhere
+        }
+        
+        .item button {
+            margin: 7px 5px 0 0
+        }
+        
+        @media(max-width:350px) {
+            nav {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+    </style>
+</head>
+
+<body>
+    
+    <header>
+        <h1>GF BUSINESS</h1>
+        <p>Gestão empresarial inteligente</p>
+    </header>
+    
+    <nav>
+        <button onclick="mostrarPagina('dashboard')">Painel</button>
+        <button onclick="mostrarPagina('clientes')">Clientes</button>
+        <button onclick="mostrarPagina('produtos')">Produtos</button>
+        <button onclick="mostrarPagina('vendas')">Vendas</button>
+        <button onclick="mostrarPagina('financas')">Finanças</button>
+        <button onclick="mostrarPagina('historico')">Histórico</button>
+    </nav>
+    
+    <main>
+        
+        <section id="dashboard" class="pagina ativa">
+            <h2>Painel principal</h2>
+            <div class="cards">
+                <div class="card">Clientes<h3 id="totalClientes">0</h3>
+                </div>
+                <div class="card">Produtos<h3 id="totalProdutos">0</h3>
+                </div>
+                <div class="card">Vendas<h3 id="totalVendas">0</h3>
+                </div>
+                <div class="card">Lucro<h3 id="totalLucro">0 Kz</h3>
+                </div>
+            </div>
+        </section>
+        
+        <section id="clientes" class="pagina">
+            <h2>Gestão de clientes</h2>
+            <form id="formCliente">
+                <input id="nomeCliente" placeholder="Nome do cliente" required>
+                <input id="telefoneCliente" placeholder="Telefone" required>
+                <button type="submit">Cadastrar cliente</button>
+            </form>
+            <div id="listaClientes"></div>
+        </section>
+        
+        <section id="produtos" class="pagina">
+            <h2>Gestão de produtos</h2>
+            <form id="formProduto">
+                <input id="nomeProduto" placeholder="Nome do produto" required>
+                <input id="custoProduto" type="number" min="0" placeholder="Preço de custo" required>
+                <input id="precoProduto" type="number" min="0.01" placeholder="Preço de venda" required>
+                <input id="stockProduto" type="number" min="0" step="1" placeholder="Quantidade em stock" required>
+                <button type="submit">Cadastrar produto</button>
+            </form>
+            <div id="listaProdutos"></div>
+        </section>
+        
+        <section id="vendas" class="pagina">
+            <h2>Registar vendas</h2>
+            <form id="formVenda">
+                <select id="clienteVenda" required>
+                    <option value="">Selecionar cliente</option>
+                </select>
+                <select id="produtoVenda" required>
+                    <option value="">Selecionar produto</option>
+                </select>
+                <input id="quantidadeVenda" type="number" min="1" step="1" placeholder="Quantidade" required>
+                <button type="submit">Registar venda</button>
+            </form>
+            <div id="listaVendas"></div>
+        </section>
+        
+        <section id="financas" class="pagina">
+            <h2>Gestão financeira</h2>
+            <form id="formDespesa">
+                <input id="descricaoDespesa" placeholder="Descrição da despesa" required>
+                <input id="valorDespesa" type="number" min="0.01" placeholder="Valor em Kz" required>
+                <button type="submit">Registar despesa</button>
+            </form>
+            <div id="resumoFinancas"></div>
+        </section>
+        
+        <section id="historico" class="pagina">
+            <h2>Histórico de operações</h2>
+            <div id="listaHistorico"></div>
+        </section>
+        
+    </main>
+    
+    <script>
+        "use strict";
+        
+        const CHAVE = "GF_BUSINESS_DATABASE_V1";
+        
+        let banco = { clientes: [], produtos: [], vendas: [], despesas: [], historico: [] };
+        
+        function carregar() {
+            try {
+                const d = JSON.parse(localStorage.getItem(CHAVE) || "null");
+                if (d) {
+                    banco = {
+                        clientes: Array.isArray(d.clientes) ? d.clientes : [],
+                        produtos: Array.isArray(d.produtos) ? d.produtos : [],
+                        vendas: Array.isArray(d.vendas) ? d.vendas : [],
+                        despesas: Array.isArray(d.despesas) ? d.despesas : [],
+                        historico: Array.isArray(d.historico) ? d.historico : []
+                    };
+                }
+            } catch (e) { alert("Erro ao carregar dados."); }
+        }
+        
+        function guardar() {
+            try {
+                localStorage.setItem(CHAVE, JSON.stringify(banco));
+                atualizarTudo();
+            } catch (e) { alert("Erro ao guardar dados."); }
+        }
+        
+        function id() { return Date.now() + Math.floor(Math.random() * 10000); }
+        
+        function dinheiro(n) { return Number(n || 0).toLocaleString("pt-PT") + " Kz"; }
+        
+        function seguro(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" } [c])); }
+        
+        function historico(t) { banco.historico.unshift({ id: id(), descricao: t, data: new Date().toLocaleString("pt-PT") }); }
+        
+        function mostrarPagina(nome) {
+            document.querySelectorAll(".pagina").forEach(p => p.classList.remove("ativa"));
+            const p = document.getElementById(nome);
+            if (p) p.classList.add("ativa");
+        }
+        window.mostrarPagina = mostrarPagina;
+        
+        document.getElementById("formCliente").addEventListener("submit", e => {
+            e.preventDefault();
+            const nome = document.getElementById("nomeCliente").value.trim();
+            const telefone = document.getElementById("telefoneCliente").value.trim();
+            if (!nome || !telefone) return;
+            banco.clientes.push({ id: id(), nome, telefone });
+            historico("Cliente cadastrado: " + nome);
+            e.target.reset();
+            guardar();
+            alert("Cliente cadastrado!");
+        });
+        
+        function mostrarClientes() {
+            document.getElementById("listaClientes").innerHTML = banco.clientes.map(c => `
+<div class="item"><h3>${seguro(c.nome)}</h3><p>${seguro(c.telefone)}</p>
+<button onclick="editarCliente(${c.id})">Editar</button>
+<button onclick="eliminarCliente(${c.id})">Eliminar</button></div>`).join("") || "<p>Nenhum cliente cadastrado.</p>";
+        }
+        
+        function editarCliente(i) {
+            const c = banco.clientes.find(x => x.id === i);
+            if (!c) return;
+            const n = prompt("Nome:", c.nome);
+            if (n === null || !n.trim()) return;
+            const t = prompt("Telefone:", c.telefone);
+            if (t === null || !t.trim()) return;
+            c.nome = n.trim();
+            c.telefone = t.trim();
+            historico("Cliente atualizado: " + c.nome);
+            guardar();
+        }
+        
+        function eliminarCliente(i) {
+            const c = banco.clientes.find(x => x.id === i);
+            if (!c) return;
+            if (banco.vendas.some(v => v.clienteId === i)) { alert("Cliente possui vendas."); return; }
+            if (!confirm("Eliminar cliente?")) return;
+            banco.clientes = banco.clientes.filter(x => x.id !== i);
+            historico("Cliente eliminado: " + c.nome);
+            guardar();
+        }
+        
+        document.getElementById("formProduto").addEventListener("submit", e => {
+            e.preventDefault();
+            const nome = document.getElementById("nomeProduto").value.trim();
+            const custo = Number(document.getElementById("custoProduto").value);
+            const preco = Number(document.getElementById("precoProduto").value);
+            const stock = Number(document.getElementById("stockProduto").value);
+            if (!nome || !Number.isFinite(custo) || custo < 0 || !Number.isFinite(preco) || preco <= 0 || !Number.isInteger(stock) || stock < 0) { alert("Dados inválidos."); return; }
+            banco.produtos.push({ id: id(), nome, custo, preco, stock });
+            historico("Produto cadastrado: " + nome);
+            e.target.reset();
+            guardar();
+            alert("Produto cadastrado!");
+        });
+        
+        function mostrarProdutos() {
+            document.getElementById("listaProdutos").innerHTML = banco.produtos.map(p => `
+<div class="item"><h3>${seguro(p.nome)}</h3><p>Custo: ${dinheiro(p.custo)}</p><p>Venda: ${dinheiro(p.preco)}</p><p>Stock: ${p.stock}</p>
+<button onclick="editarProduto(${p.id})">Editar</button>
+<button onclick="eliminarProduto(${p.id})">Eliminar</button></div>`).join("") || "<p>Nenhum produto cadastrado.</p>";
+        }
+        
+        function editarProduto(i) {
+            const p = banco.produtos.find(x => x.id === i);
+            if (!p) return;
+            const n = prompt("Nome:", p.nome);
+            if (n === null || !n.trim()) return;
+            const c = prompt("Custo:", p.custo);
+            if (c === null || c.trim() === "") return;
+            const v = prompt("Venda:", p.preco);
+            if (v === null || v.trim() === "") return;
+            const s = prompt("Stock:", p.stock);
+            if (s === null || s.trim() === "") return;
+            const nc = Number(c),
+                nv = Number(v),
+                ns = Number(s);
+            if (!Number.isFinite(nc) || nc < 0 || !Number.isFinite(nv) || nv <= 0 || !Number.isInteger(ns) || ns < 0) { alert("Valores inválidos."); return; }
+            p.nome = n.trim();
+            p.custo = nc;
+            p.preco = nv;
+            p.stock = ns;
+            historico("Produto atualizado: " + p.nome);
+            guardar();
+        }
+        
+        function eliminarProduto(i) {
+            const p = banco.produtos.find(x => x.id === i);
+            if (!p) return;
+            if (banco.vendas.some(v => v.produtoId === i)) { alert("Produto possui vendas."); return; }
+            if (!confirm("Eliminar produto?")) return;
+            banco.produtos = banco.produtos.filter(x => x.id !== i);
+            historico("Produto eliminado: " + p.nome);
+            guardar();
+        }
+        
+        function atualizarSelecoes() {
+            const c = document.getElementById("clienteVenda"),
+                p = document.getElementById("produtoVenda");
+            const cv = c.value,
+                pv = p.value;
+            c.innerHTML = '<option value="">Selecionar cliente</option>';
+            banco.clientes.forEach(x => c.add(new Option(x.nome, x.id)));
+            p.innerHTML = '<option value="">Selecionar produto</option>';
+            banco.produtos.forEach(x => { const o = new Option(x.nome + " - " + x.stock + " disponíveis", x.id);
+                o.disabled = x.stock <= 0;
+                p.add(o); });
+            if (banco.clientes.some(x => String(x.id) === cv)) c.value = cv;
+            if (banco.produtos.some(x => String(x.id) === pv && x.stock > 0)) p.value = pv;
+        }
+        
+        document.getElementById("formVenda").addEventListener("submit", e => {
+            e.preventDefault();
+            const clienteId = Number(document.getElementById("clienteVenda").value);
+            const produtoId = Number(document.getElementById("produtoVenda").value);
+            const quantidade = Number(document.getElementById("quantidadeVenda").value);
+            const c = banco.clientes.find(x => x.id === clienteId),
+                p = banco.produtos.find(x => x.id === produtoId);
+            if (!c || !p || !Number.isInteger(quantidade) || quantidade <= 0) { alert("Dados inválidos."); return; }
+            if (quantidade > p.stock) { alert("Stock insuficiente."); return; }
+            const total = p.preco * quantidade,
+                custoTotal = p.custo * quantidade;
+            p.stock -= quantidade;
+            banco.vendas.push({ id: id(), clienteId, produtoId, cliente: c.nome, produto: p.nome, quantidade, total, custoTotal, lucro: total - custoTotal, data: new Date().toLocaleString("pt-PT") });
+            historico("Venda: " + p.nome + " para " + c.nome);
+            e.target.reset();
+            guardar();
+            alert("Venda registada!");
+        });
+        
+        function mostrarVendas() {
+            document.getElementById("listaVendas").innerHTML = banco.vendas.map(v => `
+<div class="item"><h3>${seguro(v.produto)}</h3><p>Cliente: ${seguro(v.cliente)}</p><p>Quantidade: ${v.quantidade}</p><p>Total: ${dinheiro(v.total)}</p><p>${seguro(v.data)}</p>
+<button onclick="eliminarVenda(${v.id})">Eliminar venda</button></div>`).join("") || "<p>Nenhuma venda.</p>";
+        }
+        
+        function eliminarVenda(i) {
+            const v = banco.vendas.find(x => x.id === i);
+            if (!v) return;
+            if (!confirm("Eliminar venda e devolver stock?")) return;
+            const p = banco.produtos.find(x => x.id === v.produtoId);
+            if (p) p.stock += v.quantidade;
+            banco.vendas = banco.vendas.filter(x => x.id !== i);
+            historico("Venda eliminada: " + v.produto);
+            guardar();
+        }
+        
+        document.getElementById("formDespesa").addEventListener("submit", e => {
+            e.preventDefault();
+            const descricao = document.getElementById("descricaoDespesa").value.trim();
+            const valor = Number(document.getElementById("valorDespesa").value);
+            if (!descricao || !Number.isFinite(valor) || valor <= 0) { alert("Dados inválidos."); return; }
+            banco.despesas.push({ id: id(), descricao, valor, data: new Date().toLocaleString("pt-PT") });
+            historico("Despesa: " + descricao);
+            e.target.reset();
+            guardar();
+            alert("Despesa registada!");
+        });
+        
+        function eliminarDespesa(i) {
+            const d = banco.despesas.find(x => x.id === i);
+            if (!d) return;
+            if (!confirm("Eliminar despesa?")) return;
+            banco.despesas = banco.despesas.filter(x => x.id !== i);
+            historico("Despesa eliminada: " + d.descricao);
+            guardar();
+        }
+        
+        function mostrarFinancas() {
+            const receitas = banco.vendas.reduce((s, v) => s + v.total, 0);
+            const custos = banco.vendas.reduce((s, v) => s + v.custoTotal, 0);
+            const despesas = banco.despesas.reduce((s, d) => s + d.valor, 0);
+            document.getElementById("resumoFinancas").innerHTML = `
+<div class="item"><h3>Receitas</h3><p>${dinheiro(receitas)}</p></div>
+<div class="item"><h3>Custos</h3><p>${dinheiro(custos)}</p></div>
+<div class="item"><h3>Despesas</h3><p>${dinheiro(despesas)}</p></div>
+<div class="item"><h3>Lucro líquido</h3><p>${dinheiro(receitas-custos-despesas)}</p></div>
+${banco.despesas.map(d=>`<div class="item"><p>${seguro(d.descricao)}: ${dinheiro(d.valor)}</p><button onclick="eliminarDespesa(${d.id})">Eliminar</button></div>`).join("")}`;
+        }
+        
+        function mostrarHistorico() {
+            document.getElementById("listaHistorico").innerHTML = banco.historico.map(h => `
+<div class="item"><p>${seguro(h.descricao)}</p><small>${seguro(h.data)}</small></div>`).join("") || "<p>Histórico vazio.</p>";
+        }
+        
+        function atualizarTudo() {
+            document.getElementById("totalClientes").textContent = banco.clientes.length;
+            document.getElementById("totalProdutos").textContent = banco.produtos.length;
+            document.getElementById("totalVendas").textContent = banco.vendas.length;
+            const lucro = banco.vendas.reduce((s, v) => s + v.lucro, 0) - banco.despesas.reduce((s, d) => s + d.valor, 0);
+            document.getElementById("totalLucro").textContent = dinheiro(lucro);
+            mostrarClientes();
+            mostrarProdutos();
+            mostrarVendas();
+            mostrarFinancas();
+            mostrarHistorico();
+            atualizarSelecoes();
+        }
+        
+        carregar();
+        atualizarTudo();
+        mostrarPagina("dashboard");
+    </script>
+    
+</body>
+
+</html>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: Arial, sans-serif;
+}
+
+body {
+background: #f2f5fa;
+color: #17243b;
+}
+
+header {
+background: #092b68;
+color: white;
+text-align: center;
+padding: 25px 15px;
+border-bottom: 4px solid #d6a441;
+}
+
+header h1 {
+font-size: 28px;
+letter-spacing: 2px;
+}
+
+header p {
+margin-top: 8px;
+color: #e4c477;
+}
+
+nav {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+padding: 12px;
+background: #071e49;
+}
+
+button {
+background: #0b367f;
+color: white;
+border: 1px solid #d6a441;
+padding: 12px 16px;
+border-radius: 7px;
+cursor: pointer;
+font-weight: bold;
+}
+
+button:active {
+background: #d6a441;
+color: #071e49;
+}
+
+main {
+padding: 15px;
+max-width: 1100px;
+margin: auto;
+}
+
+.pagina {
+display: none;
+}
+
+.pagina.ativa {
+display: block;
+}
+
+h2 {
+color: #092b68;
+margin-bottom: 20px;
+}
+
+.cards {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+}
+
+.card {
+background: white;
+padding: 20px 12px;
+border-radius: 10px;
+border-left: 4px solid #d6a441;
+box-shadow: 0 3px 10px #00000012;
+font-weight: bold;
+}
+
+.card h3 {
+margin-top: 12px;
+color: #0b367f;
+font-size: 22px;
+}
+
+form {
+background: white;
+padding: 16px;
+border-radius: 10px;
+margin-bottom: 20px;
+box-shadow: 0 3px 10px #00000012;
+}
+
+input, select {
+width: 100%;
+padding: 13px;
+margin-bottom: 12px;
+border: 1px solid #ccd4e0;
+border-radius: 6px;
+font-size: 15px;
+background: white;
+}
+
+form button {
+width: 100%;
+background: #092b68;
+}
+
+#listaClientes,
+#listaProdutos,
+#listaVendas,
+#listaHistorico,
+#resumoFinancas {
+display: grid;
+gap: 12px;
+}
+
+.item {
+background: white;
+padding: 15px;
+border-radius: 9px;
+border-left: 4px solid #d6a441;
+box-shadow: 0 2px 8px #00000010;
+}
+
+.item h3 {
+color: #092b68;
+margin-bottom: 8px;
+}
+
+.item button {
+margin: 8px 5px 0 0;
+}
+
+@media (max-width: 400px) {
+.cards {
+grid-template-columns: 1fr;
+}
+
+nav button {
+flex: 1 1 40%;
+}
+}const CHAVE = "GF_BUSINESS_DATABASE_V1";
+
+let banco = {
+clientes: [],
+produtos: [],
+vendas: [],
+despesas: [],
+historico: []
+};
+
+// CARREGAR E GUARDAR DADOS
+function carregarDados() {
+try {
+const dados = localStorage.getItem(CHAVE);
+
+if (dados) {
+const recuperado = JSON.parse(dados);
+
+banco = {
+clientes: Array.isArray(recuperado.clientes) ? recuperado.clientes : [],
+produtos: Array.isArray(recuperado.produtos) ? recuperado.produtos : [],
+vendas: Array.isArray(recuperado.vendas) ? recuperado.vendas : [],
+despesas: Array.isArray(recuperado.despesas) ? recuperado.despesas : [],
+historico: Array.isArray(recuperado.historico) ? recuperado.historico : []
+};
+}
+} catch (erro) {
+alert("Erro ao carregar os dados guardados.");
+}
+}
+
+function guardar() {
+try {
+localStorage.setItem(CHAVE, JSON.stringify(banco));
+atualizarTudo();
+} catch (erro) {
+alert("Não foi possível guardar os dados.");
+}
+}
+
+// FUNÇÕES AUXILIARES
+function gerarID() {
+return Date.now() + Math.floor(Math.random() * 1000);
+}
+
+function formatar(valor) {
+return Number(valor || 0).toLocaleString("pt-PT") + " Kz";
+}
+
+function seguro(texto) {
+return String(texto ?? "").replace(/[&<>"']/g, letra => ({
+    "&": "&amp;",
+    "<": "&lt;" , ">" : "&gt;" , '"' : "&quot;" , "'" : "&#39;" })[letra]); } function registarHistorico(texto) { banco.historico.unshift({ id: gerarID(), descricao: texto, data: new Date().toLocaleString("pt-PT") }); } // NAVEGAÇÃO function mostrarPagina(nome) { document.querySelectorAll(".pagina").forEach(pagina=> {
+        pagina.classList.remove("ativa");
+        });
+        
+        const pagina = document.getElementById(nome);
+        
+        if (pagina) {
+        pagina.classList.add("ativa");
+        }
+        }
+        
+        window.mostrarPagina = mostrarPagina;
+        
+        // CLIENTES
+        document.getElementById("formCliente").addEventListener("submit", function(e) {
+        e.preventDefault();
+        
+        const nome = document.getElementById("nomeCliente").value.trim();
+        const telefone = document.getElementById("telefoneCliente").value.trim();
+        
+        if (!nome || !telefone) {
+        alert("Preenche todos os campos.");
+        return;
+        }
+        
+        banco.clientes.push({
+        id: gerarID(),
+        nome,
+        telefone
+        });
+        
+        registarHistorico("Novo cliente cadastrado: " + nome);
+        
+        this.reset();
+        guardar();
+        
+        alert("Cliente cadastrado com sucesso!");
+        });
+        
+        function mostrarClientes() {
+        const lista = document.getElementById("listaClientes");
+        
+        lista.innerHTML = banco.clientes.map(c => `
+        <div class="item">
+            <h3>${seguro(c.nome)}</h3>
+            <p>Telefone: ${seguro(c.telefone)}</p>
+            <button onclick="editarCliente(${c.id})">Editar</button>
+            <button onclick="eliminarCliente(${c.id})">Eliminar</button>
+        </div>
+        `).join("") || "<p>Nenhum cliente cadastrado.</p>";
+        }
+        
+        function editarCliente(id) {
+        const cliente = banco.clientes.find(c => c.id === id);
+        if (!cliente) return;
+        
+        const nome = prompt("Novo nome:", cliente.nome);
+        if (nome === null || !nome.trim()) return;
+        
+        const telefone = prompt("Novo telefone:", cliente.telefone);
+        if (telefone === null || !telefone.trim()) return;
+        
+        cliente.nome = nome.trim();
+        cliente.telefone = telefone.trim();
+        
+        registarHistorico("Cliente atualizado: " + cliente.nome);
+        guardar();
+        }
+        
+        function eliminarCliente(id) {
+        const cliente = banco.clientes.find(c => c.id === id);
+        if (!cliente) return;
+        
+        if (banco.vendas.some(v => v.clienteId === id)) {
+        alert("Este cliente possui vendas registadas e não pode ser eliminado.");
+        return;
+        }
+        
+        if (!confirm("Queres eliminar este cliente?")) return;
+        
+        banco.clientes = banco.clientes.filter(c => c.id !== id);
+        
+        registarHistorico("Cliente eliminado: " + cliente.nome);
+        guardar();
+        }
+        
+        // PRODUTOS
+        document.getElementById("formProduto").addEventListener("submit", function(e) {
+        e.preventDefault();
+        
+        const nome = document.getElementById("nomeProduto").value.trim();
+        const custo = Number(document.getElementById("custoProduto").value);
+        const preco = Number(document.getElementById("precoProduto").value);
+        const stock = Number(document.getElementById("stockProduto").value);
+        
+        if (!nome || custo < 0 || preco <=0 || stock < 0 || !Number.isFinite(custo) || !Number.isFinite(preco) || !Number.isInteger(stock)) { alert("Verifica os dados do produto."); return; } banco.produtos.push({ id: gerarID(), nome, custo, preco, stock }); registarHistorico("Novo produto cadastrado: " + nome);
+
+    this.reset();
+    guardar();
+
+    alert(" Produto cadastrado com sucesso!"); }); function mostrarProdutos() { const lista=document.getElementById("listaProdutos"); lista.innerHTML=banco.produtos.map(p=> `
+            <div class="item">
+                <h3>${seguro(p.nome)}</h3>
+                <p>Custo: ${formatar(p.custo)}</p>
+                <p>Venda: ${formatar(p.preco)}</p>
+                <p>Stock: ${p.stock}</p>
+                <button onclick="editarProduto(${p.id})">Editar</button>
+                <button onclick="eliminarProduto(${p.id})">Eliminar</button>
+            </div>
+            `).join("") || "<p>Nenhum produto cadastrado.</p>";
+            }
+            
+            function editarProduto(id) {
+            const produto = banco.produtos.find(p => p.id === id);
+            if (!produto) return;
+            
+            const nome = prompt("Nome do produto:", produto.nome);
+            if (nome === null || !nome.trim()) return;
+            
+            const custo = prompt("Preço de custo:", produto.custo);
+            if (custo === null || custo.trim() === "") return;
+            
+            const preco = prompt("Preço de venda:", produto.preco);
+            if (preco === null || preco.trim() === "") return;
+            
+            const stock = prompt("Quantidade em stock:", produto.stock);
+            if (stock === null || stock.trim() === "") return;
+            
+            const novoCusto = Number(custo);
+            const novoPreco = Number(preco);
+            const novoStock = Number(stock);
+            
+            if (!Number.isFinite(novoCusto) || novoCusto < 0 || !Number.isFinite(novoPreco) || novoPreco <=0 || !Number.isInteger(novoStock) || novoStock < 0) { alert("Valores inválidos."); return; } produto.nome=nome.trim(); produto.custo=novoCusto; produto.preco=novoPreco; produto.stock=novoStock; registarHistorico("Produto atualizado: " + produto.nome);
+    guardar();
+}
+
+function eliminarProduto(id) {
+    const produto = banco.produtos.find(p => p.id === id);
+    if (!produto) return;
+
+    if (banco.vendas.some(v => v.produtoId === id)) {
+        alert(" Este produto possui vendas registadas e não pode ser eliminado."); return; } if (!confirm("Eliminar este produto?")) return; banco.produtos=banco.produtos.filter(p=> p.id !== id);
+                
+                registarHistorico("Produto eliminado: " + produto.nome);
+                guardar();
+                }
+                
+                // ATUALIZAR SELEÇÕES
+                function atualizarSelecoes() {
+                const clientes = document.getElementById("clienteVenda");
+                const produtos = document.getElementById("produtoVenda");
+                
+                const clienteAtual = clientes.value;
+                const produtoAtual = produtos.value;
+                
+                clientes.innerHTML = '<option value="">Selecionar cliente</option>';
+                
+                banco.clientes.forEach(c => {
+                clientes.innerHTML += `
+                <option value="${c.id}">${seguro(c.nome)}</option>
+                `;
+                });
+                
+                produtos.innerHTML = '<option value="">Selecionar produto</option>';
+                
+                banco.produtos.forEach(p => {
+                produtos.innerHTML += `
+                <option value="${p.id}" ${p.stock <=0 ? "disabled" : "" }>
+                    ${seguro(p.nome)} - ${p.stock} disponíveis
+                </option>
+                `;
+                });
+                
+                if (banco.clientes.some(c => String(c.id) === clienteAtual)) {
+                clientes.value = clienteAtual;
+                }
+                
+                if (banco.produtos.some(p => String(p.id) === produtoAtual && p.stock > 0)) {
+                produtos.value = produtoAtual;
+                }
+                }
+                
+                // VENDAS
+                document.getElementById("formVenda").addEventListener("submit", function(e) {
+                e.preventDefault();
+                
+                const clienteId = Number(document.getElementById("clienteVenda").value);
+                const produtoId = Number(document.getElementById("produtoVenda").value);
+                const quantidade = Number(document.getElementById("quantidadeVenda").value);
+                
+                const cliente = banco.clientes.find(c => c.id === clienteId);
+                const produto = banco.produtos.find(p => p.id === produtoId);
+                
+                if (!cliente || !produto || !Number.isInteger(quantidade) || quantidade <= 0) { alert("Preenche corretamente os dados da venda."); return; } if (quantidade> produto.stock) {
+                    alert("Stock insuficiente!");
+                    return;
+                    }
+                    
+                    const total = produto.preco * quantidade;
+                    const custoTotal = produto.custo * quantidade;
+                    
+                    const venda = {
+                    id: gerarID(),
+                    clienteId,
+                    produtoId,
+                    cliente: cliente.nome,
+                    produto: produto.nome,
+                    quantidade,
+                    total,
+                    custoTotal,
+                    lucro: total - custoTotal,
+                    data: new Date().toLocaleString("pt-PT")
+                    };
+                    
+                    produto.stock -= quantidade;
+                    
+                    banco.vendas.push(venda);
+                    
+                    registarHistorico(
+                    "Venda de " + quantidade + " " + produto.nome +
+                    " para " + cliente.nome
+                    );
+                    
+                    this.reset();
+                    guardar();
+                    
+                    alert("Venda registada com sucesso!");
+                    });
+                    
+                    function mostrarVendas() {
+                    const lista = document.getElementById("listaVendas");
+                    
+                    lista.innerHTML = banco.vendas.map(v => `
+                    <div class="item">
+                        <h3>${seguro(v.produto)}</h3>
+                        <p>Cliente: ${seguro(v.cliente)}</p>
+                        <p>Quantidade: ${v.quantidade}</p>
+                        <p>Total: ${formatar(v.total)}</p>
+                        <p>Data: ${seguro(v.data)}</p>
+                        <button onclick="eliminarVenda(${v.id})">Eliminar venda</button>
+                    </div>
+                    `).join("") || "<p>Nenhuma venda registada.</p>";
+                    }
+                    
+                    function eliminarVenda(id) {
+                    const venda = banco.vendas.find(v => v.id === id);
+                    if (!venda) return;
+                    
+                    if (!confirm("Eliminar esta venda e devolver os produtos ao stock?")) return;
+                    
+                    const produto = banco.produtos.find(p => p.id === venda.produtoId);
+                    
+                    if (produto) {
+                    produto.stock += venda.quantidade;
+                    }
+                    
+                    banco.vendas = banco.vendas.filter(v => v.id !== id);
+                    
+                    registarHistorico("Venda eliminada: " + venda.produto);
+                    guardar();
+                    }
+                    
+                    // FINANÇAS E DESPESAS
+                    document.getElementById("formDespesa").addEventListener("submit", function(e) {
+                    e.preventDefault();
+                    
+                    const descricao = document.getElementById("descricaoDespesa").value.trim();
+                    const valor = Number(document.getElementById("valorDespesa").value);
+                    
+                    if (!descricao || !Number.isFinite(valor) || valor <= 0) { alert("Preenche corretamente a despesa."); return; } banco.despesas.push({ id: gerarID(), descricao, valor, data: new Date().toLocaleString("pt-PT") }); registarHistorico("Despesa registada: " + descricao);
+
+    this.reset();
+    guardar();
+
+    alert(" Despesa registada com sucesso!"); }); function mostrarFinancas() { const receitas=banco.vendas.reduce((s, v)=> s + v.total, 0);
+                        const custos = banco.vendas.reduce((s, v) => s + v.custoTotal, 0);
+                        const despesas = banco.despesas.reduce((s, d) => s + d.valor, 0);
+                        const lucro = receitas - custos - despesas;
+                        
+                        document.getElementById("resumoFinancas").innerHTML = `
+                        <div class="item">
+                            <h3>Receitas</h3>
+                            <p>${formatar(receitas)}</p>
+                        </div>
+                        <div class="item">
+                            <h3>Custos dos produtos vendidos</h3>
+                            <p>${formatar(custos)}</p>
+                        </div>
+                        <div class="item">
+                            <h3>Despesas</h3>
+                            <p>${formatar(despesas)}</p>
+                        </div>
+                        <div class="item">
+                            <h3>Lucro líquido</h3>
+                            <p>${formatar(lucro)}</p>
+                        </div>
+                        <h3>Despesas registadas</h3>
+                        ${banco.despesas.map(d => `
+                        <div class="item">
+                            <p>${seguro(d.descricao)}</p>
+                            <p>${formatar(d.valor)}</p>
+                            <p>${seguro(d.data)}</p>
+                            <button onclick="eliminarDespesa(${d.id})">Eliminar</button>
+                        </div>
+                        `).join("") || "<p>Nenhuma despesa registada.</p>"}
+                        `;
+                        }
+                        
+                        function eliminarDespesa(id) {
+                        const despesa = banco.despesas.find(d => d.id === id);
+                        if (!despesa) return;
+                        
+                        if (!confirm("Eliminar esta despesa?")) return;
+                        
+                        banco.despesas = banco.despesas.filter(d => d.id !== id);
+                        
+                        registarHistorico("Despesa eliminada: " + despesa.descricao);
+                        guardar();
+                        }
+                        
+                        // HISTÓRICO
+                        function mostrarHistorico() {
+                        const lista = document.getElementById("listaHistorico");
+                        
+                        lista.innerHTML = banco.historico.map(h => `
+                        <div class="item">
+                            <p>${seguro(h.descricao)}</p>
+                            <small>${seguro(h.data)}</small>
+                        </div>
+                        `).join("") || "<p>O histórico está vazio.</p>";
+                        }
+                        
+                        // PAINEL PRINCIPAL
+                        function atualizarPainel() {
+                        document.getElementById("totalClientes").textContent =
+                        banco.clientes.length;
+                        
+                        document.getElementById("totalProdutos").textContent =
+                        banco.produtos.length;
+                        
+                        document.getElementById("totalVendas").textContent =
+                        banco.vendas.length;
+                        
+                        const lucro = banco.vendas.reduce((s, v) => s + v.lucro, 0)
+                        - banco.despesas.reduce((s, d) => s + d.valor, 0);
+                        
+                        document.getElementById("totalLucro").textContent = formatar(lucro);
+                        }
+                        
+                        // ATUALIZAR TUDO
+                        function atualizarTudo() {
+                        atualizarPainel();
+                        mostrarClientes();
+                        mostrarProdutos();
+                        mostrarVendas();
+                        mostrarFinancas();
+                        mostrarHistorico();
+                        atualizarSelecoes();
+                        }
+                        
+                        // INICIAR A APLICAÇÃO
+                        document.addEventListener("DOMContentLoaded", function() {
+                        carregarDados();
+                        atualizarTudo();
+                        mostrarPagina("dashboard");
+                        
+                        console.log("GF BUSINESS iniciado com sucesso!");
+                        });
